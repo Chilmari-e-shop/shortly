@@ -13,10 +13,11 @@ service cloud.firestore {
         && (
           // random link: anyone, exactly 8 chars
           (code.matches('^[a-z0-9]{8}$') && request.resource.data.uid == '')
-          // custom link: logged-in only, 3-40 chars, optional ending
+          // custom link: logged-in only, 3-40 chars + optional ending (.m3u8, .ts, .mkv ... any 1-6 letters/numbers)
           || (request.auth != null
               && request.resource.data.uid == request.auth.uid
-              && code.matches('^[a-z0-9_-]{3,40}(\\.(m3u8|m3u|ts))?$'))
+              && code.matches('^[a-z0-9_-]{3,40}(\\.[a-z0-9]{1,6})?$')
+              && !code.matches('^.*\\.(css|js|mjs|html|htm|json|md|rules|ico|png|jpg|jpeg|gif|svg|xml|map)$'))
         );
     }
   }

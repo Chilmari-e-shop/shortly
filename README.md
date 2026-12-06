@@ -27,3 +27,9 @@ That page reads the path, fetches the link from Firestore and redirects.
 6. Firebase > Authentication > Settings > Authorized domains: add `x.xyz.ci`.
 Test: open `https://x.xyz.ci/yourcode.m3u8` (browser redirects) and in VLC: Media > Open Network Stream.
 Note: Vercel Hobby is for non-commercial use only.
+
+Extensions: .m3u8, .ts, .m3u, .mp4 or any custom ending of 1-6 letters/numbers (e.g. .mkv). Login required for custom names/extensions.
+Blocked endings (clash with site files): css, js, html, json, md, png, jpg, svg, xml ...
+**After updating, re-publish firestore.rules in Firebase (Firestore > Rules > Publish).**
+
+If login says "unauthorized domain": Firebase > Authentication > Settings > Authorized domains > add your site domain.
