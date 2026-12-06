@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Redirecting…</title>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f7f8f4;color:#222;text-align:center}a{color:#222}</style></head>
+<body><div><h2 id="t">Redirecting…</h2><p id="s"></p></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { FIREBASE_CONFIG } from "/config.js";
+if (!FIREBASE_CONFIG.projectId) { document.getElementById("t").textContent = "config.js is empty"; throw new Error("Fill config.js"); }
+const fail = (m) => { document.getElementById("t").textContent = m; document.getElementById("s").innerHTML = '<a href="/">Go to homepage</a>'; };
+try {
+  const code = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, "")).toLowerCase();
+  if (!/^[a-z0-9_-]{3,40}(\.(m3u8|m3u|ts))?$/.test(code)) throw 0;
+  const snap = await getDoc(doc(getFirestore(initializeApp(FIREBASE_CONFIG)), "links", code));
+  if (!snap.exists()) throw 0;
+  const url = String(snap.data().url || "");
+  if (!/^https?:\/\//i.test(url)) throw 0;
+  document.getElementById("s").innerHTML = '<a href="' + encodeURI(url) + '">Tap here if not redirected</a>';
+  location.replace(url);
+} catch { fail("Link not found"); }
+</script></body></html>

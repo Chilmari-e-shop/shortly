@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /links/{code} {
+      allow get: if true;       // anyone can open a link by its code
+      allow list: if false;     // nobody can list all links
+      allow update, delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['url', 'uid', 'created'])
+        && request.resource.data.url is string
+        && request.resource.data.url.size() <= 200
+        && request.resource.data.url.matches('^https?://[^\\s]+$')
+        && request.resource.data.created == request.time
+        && (
+          // random link: anyone, exactly 8 chars
+          (code.matches('^[a-z0-9]{8}$') && request.resource.data.uid == '')
+          // custom link: logged-in only, 3-40 chars, optional ending
+          || (request.auth != null
+              && request.resource.data.uid == request.auth.uid
+              && code.matches('^[a-z0-9_-]{3,40}(\\.(m3u8|m3u|ts))?$'))
+        );
+    }
+  }
+}

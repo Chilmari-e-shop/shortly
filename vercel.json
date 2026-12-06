@@ -1,0 +1,6 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/:code([A-Za-z0-9_-]{3,40}(?:\\.(?:m3u8|m3u|ts))?)", "destination": "/api/r?code=:code" }
+  ]
+}
